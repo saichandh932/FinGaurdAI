@@ -1,14 +1,16 @@
 # FinGuard AI
 
-> All data and AI responses in this demo are simulated.
+> This is a local, browser-only demo. Dashboard figures and responses are illustrative; it does not connect to financial accounts, market feeds, or AI services.
 
-An interactive front-end prototype of a financial intelligence dashboard for exploring financial alerts, cash-flow scenarios, and invoice workflows.
+An interactive front-end prototype of a financial operations dashboard, including a user-input trader risk-limit alert and a locally generated daily summary.
 
-This prototype explores the product experience of finance-operations software using simulated data and fixed rules; future work is to connect real data sources and models.
+The repository includes sample alerts, illustrative cash-flow arithmetic, sample invoice workflow controls, and a keyword-based demo assistant. The trader risk check applies an explicit arithmetic rule to values entered by the user; it is not a market or performance analysis.
 
-[![Live demo](https://img.shields.io/badge/live-demo-blue)](https://fingaurdai.vercel.app)
+[![Deployment](https://img.shields.io/badge/deployment-demo-blue)](https://fingaurdai.vercel.app)
 [![Stack](https://img.shields.io/badge/stack-React%2019%20%2B%20Vite%206-646CFF)](#tech-stack)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+The deployment link is separate from this local repository build; its deployed interface and behavior may differ.
 
 ## Screenshots
 
@@ -22,32 +24,43 @@ This prototype explores the product experience of finance-operations software us
 - Dashboard summary with cash, risk-alert, and invoice-issue metrics.
 - Illustrative cash-flow chart and static AI-signal cards.
 - Selectable demo alerts with displayed risk scores and contributing factors.
+- Trading Performance Analyst panel with a transparent trader risk-limit alert: `|entry price − stop price| × position size`, compared with the user's account risk budget.
+- Search, filter, dismiss, and restore sample alerts.
+- Automatically refreshed daily summary of the current demo state and local inputs, with copy and text-download actions.
+- Risk inputs and alert dismissals saved in browser local storage when available; storage failures are shown in the UI.
 - What-if simulator with revenue and vendor-cost sliders.
-- Invoice-processing UI workflow with simulated stages.
-- Copilot prompt field and suggested prompts with fixed demo responses.
+- Sample invoice workflow controls that do not upload or parse documents.
+- Demo assistant prompt field and suggested prompts with fixed, clearly labeled responses.
 - Responsive navigation and layout styles.
 
-These are prototype interactions. The dashboard does not connect to financial accounts, fetch market data, run a risk model, parse uploaded invoices, or provide an AI service.
+The summary is generated in the browser from the current page state; it is not scheduled, emailed, or sent to a service.
 
 ## Real vs. simulated
 
 | Feature | Current implementation |
 |---|---|
-| Risk scores | Hard-coded display values |
-| AI signals | Canned text |
+| Sample alert scores and signals | Hard-coded illustrative values and text |
 | Cash forecast | Static illustrative data |
-| What-if simulator | Rule-based arithmetic (not ML) |
-| Copilot | Keyword rule returning fixed responses (not an LLM) |
-| Invoice processing | Simulated UI workflow |
+| Trader risk-limit alert | User-entered values and the explicit rule `absolute(entry − stop) × position size`; compares against a user-entered limit |
+| Daily summary | Generated locally from current demo figures and local input/action state; copy/download only |
+| What-if simulator | Rule-based arithmetic with fixed demo starting values (not ML or a cash forecast) |
+| Assistant | Keyword rule returning fixed demo responses (not an LLM) |
+| Invoice workflow | Sample UI state only; no document selection, upload, parsing, or approval |
+| Persistence | Browser local storage for trader inputs and alert dismissals; may be unavailable or cleared by the browser |
 
 ## Architecture
 
 ```text
 index.html
   └── src/main.jsx — mounts the React application
-        └── src/App.jsx — dashboard UI, local state, and hard-coded demo data
-              ├── Metric / Signal — small display components
-              └── Chart — inline SVG chart
+        ├── src/App.jsx — dashboard UI, sample data, and local interactions
+        │     ├── Metric / Signal — small display components
+        │     └── Chart — inline SVG chart
+        ├── src/TradingWorkflows.jsx — trader risk form and summary actions
+        ├── src/traderRisk.js — risk calculation, INR formatting, and summary generation
+        ├── src/navigation.js — shared navigation labels and section targets
+        ├── src/traderRisk.test.js — trader risk and summary tests
+        ├── src/navigation.test.js — navigation target mapping test
         └── src/index.css — application styles and responsive breakpoints
 ```
 
@@ -75,6 +88,12 @@ npm run build
 npm run preview
 ```
 
+Run the focused business-logic tests with:
+
+```sh
+npm test
+```
+
 ## Environment
 
 No environment variables or API integrations are required by the current prototype. There is no `.env.example` file.
@@ -89,17 +108,22 @@ No environment variables or API integrations are required by the current prototy
 └── src
     ├── App.jsx      # Dashboard UI and local demo interactions
     ├── index.css    # Styles and responsive layouts
-    └── main.jsx     # React application entry point
+    ├── main.jsx     # React application entry point
+    ├── TradingWorkflows.jsx # Trader risk form and local summary actions
+    ├── traderRisk.js        # Risk calculation and summary logic
+    ├── traderRisk.test.js   # Focused risk and summary tests
+    ├── navigation.js        # Navigation labels and target mapping
+    └── navigation.test.js   # Focused navigation mapping test
 ```
 
 ## Limitations
 
-- All displayed financial data, alerts, scores, signals, and Copilot responses are simulated.
-- There is no backend, persistence, authentication, financial-account connection, or market-data integration.
-- Risk scores and insight text are not generated by a trained or external AI model.
-- The invoice workflow does not select or parse a real document.
-- Several dashboard controls are presentation-only.
-- This repository does not include automated tests.
+- Dashboard amounts, sample alert scores, cash chart, and demo assistant replies are static illustrative data.
+- The trader risk-limit alert is arithmetic over user-entered values only; it is not a trader-performance score, market signal, risk model, or investment recommendation.
+- The daily summary is local and on-demand through the current page state. There is no email service, backend, or background scheduler.
+- Browser persistence depends on local storage and does not sync across devices or users.
+- The sample invoice workflow does not select, upload, or parse a document.
+- There is no authentication, financial-account connection, live market-data integration, trained AI model, or trade execution.
 
 ## Roadmap
 
