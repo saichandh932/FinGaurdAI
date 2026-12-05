@@ -43,7 +43,7 @@ function App() {
         <div className="sidebar-bottom">
           <div className="monitor-card"><span className="pulse" /><div><strong>Monitoring live</strong><small>Last sync 2 min ago</small></div></div>
           <button className="nav-item" disabled title="Demo only"><span className="nav-icon">⚙</span>Settings</button>
-          <div className="user-row"><span className="avatar">SC</span><div><strong>Sai CHandh</strong><small>Finance admin</small></div><span className="more">•••</span></div>
+          <div className="user-row"><span className="avatar">SC</span><div><strong>Sai Chandh</strong><small>Finance admin</small></div><span className="more">•••</span></div>
         </div>
       </aside>
 
@@ -54,7 +54,7 @@ function App() {
         </nav>
 
         <div className="page-content">
-          <section className="welcome-row"><div><p className="eyebrow">MONDAY, 14 SEPTEMBER 2026</p><h1>Good morning, Sai CHandh<span aria-hidden="true">.</span></h1><p className="subhead">Here is your financial pulse for the week ahead.</p></div><button className="outline-button" aria-label="Export financial report" disabled title="Demo only"><span aria-hidden="true">↥</span> Export report</button></section>
+          <section className="welcome-row"><div><p className="eyebrow">MONDAY, 14 SEPTEMBER 2026</p><h1>Good morning, Sai Chandh<span aria-hidden="true">.</span></h1><p className="subhead">Here is your financial pulse for the week ahead.</p></div><button className="outline-button" aria-label="Export financial report" disabled title="Demo only"><span aria-hidden="true">↥</span> Export report</button></section>
 
           <section className="metric-grid">
             <Metric title="Net cash position" value="₹12.8 Cr" change="+8.4%" note="vs last month" icon="◒" accent="green" />
