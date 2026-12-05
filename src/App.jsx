@@ -43,18 +43,18 @@ function App() {
         <div className="sidebar-bottom">
           <div className="monitor-card"><span className="pulse" /><div><strong>Monitoring live</strong><small>Last sync 2 min ago</small></div></div>
           <button className="nav-item" disabled title="Demo only"><span className="nav-icon">⚙</span>Settings</button>
-          <div className="user-row"><span className="avatar">AR</span><div><strong>Arjun Rao</strong><small>Finance admin</small></div><span className="more">•••</span></div>
+          <div className="user-row"><span className="avatar">SC</span><div><strong>Sai CHandh</strong><small>Finance admin</small></div><span className="more">•••</span></div>
         </div>
       </aside>
 
       <main className="main-content" id="main-content">
-        <header className="topbar"><div className="mobile-brand"><span className="brand-mark" aria-hidden="true">F</span> FinGuard <em>AI</em></div><div className="breadcrumb"><span>Workspace</span><b aria-hidden="true">/</b><strong>{activeNav}</strong></div><span className="demo-badge">Demo data</span><div className="top-actions"><button className="icon-button" aria-label="Search" disabled title="Demo only">⌕</button><button className="icon-button notification" aria-label="Notifications" disabled title="Demo only">♢<i aria-hidden="true" /></button><span className="top-avatar" aria-label="Signed in as Arjun Rao">AR</span></div></header>
+        <header className="topbar"><div className="mobile-brand"><span className="brand-mark" aria-hidden="true">F</span> FinGuard <em>AI</em></div><div className="breadcrumb"><span>Workspace</span><b aria-hidden="true">/</b><strong>{activeNav}</strong></div><span className="demo-badge">Demo data</span><div className="top-actions"><button className="icon-button" aria-label="Search" disabled title="Demo only">⌕</button><button className="icon-button notification" aria-label="Notifications" disabled title="Demo only">♢<i aria-hidden="true" /></button><span className="top-avatar" aria-label="Signed in as Sai Chandh">SC</span></div></header>
         <nav className="mobile-nav" aria-label="Workspace sections">
           {navItems.map(([label, icon]) => <button aria-current={activeNav === label ? 'page' : undefined} className={`mobile-nav-item ${activeNav === label ? 'active' : ''}`} onClick={() => setActiveNav(label)} key={label}><span aria-hidden="true">{icon}</span>{label}</button>)}
         </nav>
 
         <div className="page-content">
-          <section className="welcome-row"><div><p className="eyebrow">MONDAY, 14 SEPTEMBER 2026</p><h1>Good morning, Arjun<span aria-hidden="true">.</span></h1><p className="subhead">Here is your financial pulse for the week ahead.</p></div><button className="outline-button" aria-label="Export financial report" disabled title="Demo only"><span aria-hidden="true">↥</span> Export report</button></section>
+          <section className="welcome-row"><div><p className="eyebrow">MONDAY, 14 SEPTEMBER 2026</p><h1>Good morning, Sai CHandh<span aria-hidden="true">.</span></h1><p className="subhead">Here is your financial pulse for the week ahead.</p></div><button className="outline-button" aria-label="Export financial report" disabled title="Demo only"><span aria-hidden="true">↥</span> Export report</button></section>
 
           <section className="metric-grid">
             <Metric title="Net cash position" value="₹12.8 Cr" change="+8.4%" note="vs last month" icon="◒" accent="green" />
