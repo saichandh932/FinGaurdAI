@@ -1,19 +1,18 @@
-> All data and AI responses in this demo are simulated.
-
 # FinGuard AI
 
+> All data and AI responses in this demo are simulated.
+
 An interactive front-end prototype of a financial intelligence dashboard for exploring financial alerts, cash-flow scenarios, and invoice workflows.
+
+This prototype explores the product experience of finance-operations software using simulated data and fixed rules; future work is to connect real data sources and models.
 
 [![Live demo](https://img.shields.io/badge/live-demo-blue)](https://fingaurdai.vercel.app)
 [![Stack](https://img.shields.io/badge/stack-React%2019%20%2B%20Vite%206-646CFF)](#tech-stack)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-The live-demo URL was provided by the project owner and was not independently verified during the audit.
-
 ## Screenshots
 
-<!-- TODO: Add a dashboard screenshot at docs/screenshots/dashboard.png. -->
-**Dashboard:** TODO — add a screenshot.
+![FinGuard AI dashboard running locally](docs/screenshots/dashboard.png)
 
 <!-- TODO: Add a mobile screenshot at docs/screenshots/mobile.png. -->
 **Mobile layout:** TODO — add a screenshot.
@@ -55,14 +54,14 @@ index.html
 ## Tech stack
 
 - React 19.0.0
-- Vite 6.1.0
+- Vite 6.4.6
 - JavaScript with JSX
 - CSS
 - npm
 
 ## Getting started
 
-Node.js and npm are required. The repository does not pin a Node.js version.
+Node.js and npm are required; the repository does not pin a Node.js version.
 
 ```sh
 npm install
@@ -118,5 +117,5 @@ This project is an educational demo. It is not financial advice and does not exe
 
 **Pathuri Sai Chandh**
 
-- GitHub: TODO — add profile URL.
-- LinkedIn: TODO — add profile URL.
+- GitHub: [saichandh932](https://github.com/saichandh932)
+- LinkedIn: [Pathuri Sai Chandh](https://www.linkedin.com/in/pathurisaichandh)
