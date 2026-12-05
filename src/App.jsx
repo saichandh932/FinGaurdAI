@@ -48,7 +48,7 @@ function App() {
       </aside>
 
       <main className="main-content" id="main-content">
-        <header className="topbar"><div className="mobile-brand"><span className="brand-mark" aria-hidden="true">F</span> FinGuard <em>AI</em></div><div className="breadcrumb"><span>Workspace</span><b aria-hidden="true">/</b><strong>{activeNav}</strong></div><div className="top-actions"><button className="icon-button" aria-label="Search">⌕</button><button className="icon-button notification" aria-label="Notifications">♢<i aria-hidden="true" /></button><span className="top-avatar" aria-label="Signed in as Arjun Rao">AR</span></div></header>
+        <header className="topbar"><div className="mobile-brand"><span className="brand-mark" aria-hidden="true">F</span> FinGuard <em>AI</em></div><div className="breadcrumb"><span>Workspace</span><b aria-hidden="true">/</b><strong>{activeNav}</strong></div><span className="demo-badge">Demo data</span><div className="top-actions"><button className="icon-button" aria-label="Search">⌕</button><button className="icon-button notification" aria-label="Notifications">♢<i aria-hidden="true" /></button><span className="top-avatar" aria-label="Signed in as Arjun Rao">AR</span></div></header>
         <nav className="mobile-nav" aria-label="Workspace sections">
           {navItems.map(([label, icon]) => <button aria-current={activeNav === label ? 'page' : undefined} className={`mobile-nav-item ${activeNav === label ? 'active' : ''}`} onClick={() => setActiveNav(label)} key={label}><span aria-hidden="true">{icon}</span>{label}</button>)}
         </nav>
